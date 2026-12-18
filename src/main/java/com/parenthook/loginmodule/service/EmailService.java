@@ -20,6 +20,7 @@ public class EmailService {
 
         message.setTo(email);
         message.setSubject("Your Login OTP");
+
         message.setText(
             "Your OTP is: " + otp +
             "\nThis OTP is valid for 5 minutes."
