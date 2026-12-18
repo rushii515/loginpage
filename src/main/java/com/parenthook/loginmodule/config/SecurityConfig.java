@@ -34,8 +34,13 @@ public class SecurityConfig {
 
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers(
-                    "/api/auth/**",
-                    "/error"
+                    "/",
+                    "/index.html",
+                    "/error",
+                    "/api/auth/register",
+                    "/api/auth/send-email-otp",
+                    "/api/auth/verify-email-otp",
+                    "/api/auth/logout"
                 ).permitAll()
                 .anyRequest().authenticated()
             );

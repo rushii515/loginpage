@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Module</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body
+    class="min-h-screen bg-gradient-to-br from-indigo-100 via-purple-50 to-blue-100 flex items-center justify-center p-4">
+
+    <div class="w-full max-w-md">
+
+        <!-- LOGIN SECTION -->
+        <div id="loginSection" class="bg-white rounded-3xl shadow-2xl p-8">
+
+            <div class="text-center mb-8">
+                <div
+                    class="w-16 h-16 bg-indigo-600 text-white rounded-2xl flex items-center justify-center text-3xl font-bold mx-auto mb-4">
+                    L
+                </div>
+
+                <h1 class="text-3xl font-bold text-gray-800">
+                    Welcome Back!
+                </h1>
+
+                <p class="text-gray-500 mt-2">
+                    Login using your email OTP
+                </p>
+            </div>
+
+            <form id="loginForm" class="space-y-5">
+
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">
+                        Email Address
+                    </label>
+
+                    <input type="email" id="loginEmail" placeholder="Enter your email" required
+                        class="w-full px-4 py-3 border border-gray-300 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+
+                <button type="submit"
+                    class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 rounded-xl transition">
+                    Send OTP
+                </button>
+
+                <div id="otpSection" class="hidden space-y-4">
+
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">
+                            Enter OTP
+                        </label>
+
+                        <input type="text" id="otp" maxlength="6" inputmode="numeric" placeholder="Enter 6 digit OTP"
+                            required
+                            class="w-full px-4 py-3 border border-gray-300 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+
+                    <button type="button" onclick="verifyOTP()"
+                        class="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-3 rounded-xl transition">
+                        Verify & Login
+                    </button>
+
+                </div>
+
+            </form>
+
+            <p id="loginMessage" class="text-center text-sm mt-5 text-gray-600"></p>
+
+            <div class="flex items-center my-6">
+                <div class="flex-1 border-t border-gray-200"></div>
+                <span class="px-3 text-gray-400 text-sm">OR</span>
+                <div class="flex-1 border-t border-gray-200"></div>
+            </div>
+
+            <p class="text-center text-gray-600 text-sm">
+                Don't have an account?
+            </p>
+
+            <button onclick="showRegister()"
+                class="w-full mt-3 border-2 border-indigo-600 text-indigo-600 hover:bg-indigo-50 font-semibold py-3 rounded-xl transition">
+                Create Account
+            </button>
+
+        </div>
+
+
+        <!-- REGISTER SECTION -->
+        <div id="registerSection" class="hidden bg-white rounded-3xl shadow-2xl p-8">
+
+            <div class="text-center mb-7">
+
+                <div
+                    class="w-16 h-16 bg-indigo-600 text-white rounded-2xl flex items-center justify-center text-3xl font-bold mx-auto mb-4">
+                    R
+                </div>
+
+                <h1 class="text-3xl font-bold text-gray-800">
+                    Create Account
+                </h1>
+
+                <p class="text-gray-500 mt-2">
+                    Register to get started
+                </p>
+
+            </div>
+
+            <form id="registerForm" class="space-y-4">
+
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">
+                        Full Name
+                    </label>
+
+                    <input type="text" id="registerName" placeholder="Enter your full name" required
+                        class="w-full px-4 py-3 border border-gray-300 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">
+                        Email Address
+                    </label>
+
+                    <input type="email" id="registerEmail" placeholder="Enter your email" required
+                        class="w-full px-4 py-3 border border-gray-300 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">
+                        Mobile Number
+                    </label>
+
+                    <input type="tel" id="registerMobile" placeholder="Enter mobile number" required
+                        class="w-full px-4 py-3 border border-gray-300 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+
+                <button type="submit"
+                    class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 rounded-xl transition">
+                    Register
+                </button>
+
+            </form>
+
+            <p id="registerMessage" class="text-center text-sm mt-4 text-gray-600"></p>
+
+            <p class="text-center text-gray-600 text-sm mt-5">
+                Already have an account?
+            </p>
+
+            <button onclick="showLogin()"
+                class="w-full mt-3 border-2 border-indigo-600 text-indigo-600 hover:bg-indigo-50 font-semibold py-3 rounded-xl transition">
+                Back to Login
+            </button>
+
+        </div>
+
+
+        <!-- DASHBOARD SECTION -->
+        <div id="dashboardSection" class="hidden bg-white rounded-3xl shadow-2xl p-8 text-center">
+
+            <div
+                class="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-4xl mx-auto mb-5">
+                ✓
+            </div>
+
+            <h1 class="text-3xl font-bold text-gray-800">
+                Welcome!
+            </h1>
+
+            <p class="text-gray-500 mt-2">
+                Login Successful
+            </p>
+
+            <div class="bg-indigo-50 rounded-xl p-4 mt-6 text-left">
+                <p class="text-sm text-gray-500">Logged in Email</p>
+                <p id="dashboardEmail" class="font-semibold text-indigo-700 break-all"></p>
+            </div>
+
+            <button onclick="logout()"
+                class="w-full mt-7 bg-red-500 hover:bg-red-600 text-white font-semibold py-3 rounded-xl transition">
+                Logout
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        const loginSection = document.getElementById("loginSection");
+        const registerSection = document.getElementById("registerSection");
+        const dashboardSection = document.getElementById("dashboardSection");
+
+        function showLogin() {
+            loginSection.classList.remove("hidden");
+            registerSection.classList.add("hidden");
+            dashboardSection.classList.add("hidden");
+        }
+
+        function showRegister() {
+            loginSection.classList.add("hidden");
+            registerSection.classList.remove("hidden");
+            dashboardSection.classList.add("hidden");
+        }
+
+        function showDashboard(email) {
+            loginSection.classList.add("hidden");
+            registerSection.classList.add("hidden");
+            dashboardSection.classList.remove("hidden");
+
+            document.getElementById("dashboardEmail").innerText = email;
+        }
+
+
+        // SEND EMAIL OTP
+        document.getElementById("loginForm").addEventListener("submit", async function (e) {
+
+            e.preventDefault();
+
+            const email = document.getElementById("loginEmail").value.trim();
+            const message = document.getElementById("loginMessage");
+
+            message.innerText = "Sending OTP...";
+
+            try {
+
+                const response = await fetch(
+                    `/api/auth/send-email-otp?email=${encodeURIComponent(email)}`,
+                    {
+                        method: "POST",
+                        credentials: "same-origin"
+                    }
+                );
+
+                const result = await response.text();
+
+                if (response.ok) {
+
+                    message.innerText = result || "OTP sent successfully! Check your email.";
+                    message.className = "text-center text-sm mt-5 text-green-600";
+
+                    document.getElementById("otpSection").classList.remove("hidden");
+
+                } else {
+
+                    message.innerText = result || "OTP sending failed!";
+                    message.className = "text-center text-sm mt-5 text-red-600";
+
+                }
+
+            } catch (error) {
+
+                message.innerText = "Server connection failed!";
+                message.className = "text-center text-sm mt-5 text-red-600";
+
+            }
+
+        });
+
+
+        // VERIFY OTP
+        async function verifyOTP() {
+
+            const email = document.getElementById("loginEmail").value.trim();
+            const otp = document.getElementById("otp").value.trim();
+            const message = document.getElementById("loginMessage");
+
+            if (!/^\d{6}$/.test(otp)) {
+                message.innerText = "Please enter a valid 6 digit OTP.";
+                message.className = "text-center text-sm mt-5 text-red-600";
+                return;
+            }
+
+            message.innerText = "Verifying OTP...";
+
+            try {
+
+                const response = await fetch("/api/auth/verify-email-otp", {
+
+                    method: "POST",
+
+                    credentials: "same-origin",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        email: email,
+                        otp: otp
+                    })
+
+                });
+
+                const result = await response.text();
+
+                if (response.ok) {
+
+                    showDashboard(email);
+
+                } else {
+
+                    message.innerText = result || "Invalid or expired OTP!";
+                    message.className = "text-center text-sm mt-5 text-red-600";
+
+                }
+
+            } catch (error) {
+
+                message.innerText = "Server connection failed!";
+                message.className = "text-center text-sm mt-5 text-red-600";
+
+            }
+
+        }
+
+
+        // REGISTER USER
+        document.getElementById("registerForm").addEventListener("submit", async function (e) {
+
+            e.preventDefault();
+
+            const name = document.getElementById("registerName").value.trim();
+            const email = document.getElementById("registerEmail").value.trim();
+            const mobileNumber = document.getElementById("registerMobile").value.trim();
+
+            const message = document.getElementById("registerMessage");
+
+            message.innerText = "Registering...";
+
+            try {
+
+                const response = await fetch("/api/auth/register", {
+
+                    method: "POST",
+
+                    credentials: "same-origin",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        name: name,
+                        email: email,
+                        mobileNumber: mobileNumber
+                    })
+
+                });
+
+                const result = await response.text();
+
+                if (response.ok) {
+
+                    message.innerText = result || "Registration successful! Please login.";
+                    message.className = "text-center text-sm mt-4 text-green-600";
+
+                    document.getElementById("loginEmail").value = email;
+
+                    setTimeout(() => {
+                        showLogin();
+                        document.getElementById("loginMessage").innerText =
+                            "Registration successful! Now login with your email.";
+                    }, 1500);
+
+                } else {
+
+                    message.innerText = result || "Registration failed!";
+                    message.className = "text-center text-sm mt-4 text-red-600";
+
+                }
+
+            } catch (error) {
+
+                message.innerText = "Server connection failed!";
+                message.className = "text-center text-sm mt-4 text-red-600";
+
+            }
+
+        });
+
+
+        // LOGOUT
+        async function logout() {
+
+            try {
+
+                const response = await fetch("/api/auth/logout", {
+                    method: "POST",
+                    credentials: "same-origin"
+                });
+
+                if (response.ok) {
+                    document.getElementById("otp").value = "";
+                    document.getElementById("otpSection").classList.add("hidden");
+                    document.getElementById("loginMessage").innerText = "";
+                    showLogin();
+                } else {
+                    alert("Logout failed. Please try again.");
+                }
+
+            } catch (error) {
+
+                alert("Server connection failed!");
+
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>
