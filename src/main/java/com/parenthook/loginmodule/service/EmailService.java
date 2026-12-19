@@ -18,6 +18,7 @@ public class EmailService {
 
         SimpleMailMessage message = new SimpleMailMessage();
 
+        message.setFrom("rushikeshmohite637@gmail.com");
         message.setTo(email);
         message.setSubject("Your Login OTP");
 

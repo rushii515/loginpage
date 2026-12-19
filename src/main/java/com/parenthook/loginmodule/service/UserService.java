@@ -38,6 +38,7 @@ public class UserService {
         User user = new User();
         user.setName(request.getName());
         user.setEmail(request.getEmail());
+        user.setMobileNumber(request.getMobileNumber());
 
         return userRepository.save(user);
     }
